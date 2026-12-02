@@ -13,3 +13,7 @@ Python, in 3.14 we got heapq max, could we get Counter.least_common? Thanks!
 Placement: 835 | 06:10 (WTF that's really good?)
 
 # Day 2
+
+
+
+Placement: 871 | 15:24 (I have a feeling these placements are really inaccurate)
