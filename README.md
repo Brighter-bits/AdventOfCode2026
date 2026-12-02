@@ -14,6 +14,14 @@ Placement: 835 | 06:10 (WTF that's really good?)
 
 # Day 2
 
+This day wasn't so bad either. I'm predicting now that day 3 will have regex, and day 6 or 7 will have Dijkstra.
 
+Anyway, today's puzzle was rather simple. I nearly used a cycle with it, before I realised that it was definitely more efficient to calculate the movement, rather than just iterating through roygbv over and over.
 
-Placement: 871 | 15:24 (I have a feeling these placements are really inaccurate)
+Part 2 was a bit more interesting, but I quickly figured out the trick to it. As the puzzle says, going from a letter to itself is the most efficient methods. After that, if you look at the given solutions, you can see that the order always starts from r -> v then always goes backwards through roygbv. v -> b, b -> g, and so on.
+
+Which when you think about it, makes sense: r "loops back" to v. So we just continually move backward through the list, meaning every single changeover between letters is only a single move worse than going to the same letter. This has just given me an idea, I'll put it underneath my current code.
+
+Perhaps that explanation doesn't make sense, I feel as if my code is easier to follow.
+
+Placement: 871-1349 | 15:24 (I have a feeling these placements are really inaccurate, I'm going to start giving a range)
