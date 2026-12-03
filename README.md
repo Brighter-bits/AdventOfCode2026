@@ -25,3 +25,9 @@ Which when you think about it, makes sense: r "loops back" to v. So we just cont
 Perhaps that explanation doesn't make sense, I feel as if my code is easier to follow.
 
 Placement: 871-1349 | 15:24 (I have a feeling these placements are really inaccurate, I'm going to start giving a range)
+
+# Day 3
+
+Of course it had to be shapes today. 
+
+Placement: 1742 - 2356 | 50:06 (I HATE GEOMETRY)

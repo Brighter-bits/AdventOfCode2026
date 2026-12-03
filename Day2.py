@@ -56,6 +56,6 @@ def TimeTest():
     import timeit
     hopefullyFasterTime  = timeit.timeit("SolvePart2Faster()", globals=globals(), number=1000)
     slowTime = timeit.timeit("Solve(2)", globals=globals(), number=1000) # I know this isn't truly accurate, please forgive me
-    print(f"Original Time: {slowTime}\tNew Time: {hopefullyFasterTime}") # 0.002913033007644117     New Time: 0.0012134520075051114     So it's about 3 times faster!
+    print(f"Original Time: {slowTime}\tNew Time: {hopefullyFasterTime}") # Original Time: 0.002913033007644117     New Time: 0.0012134520075051114     So it's about 3 times faster!
 
 # TimeTest()
