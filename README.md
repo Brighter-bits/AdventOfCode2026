@@ -28,6 +28,12 @@ Placement: 871-1349 | 15:24 (I have a feeling these placements are really inaccu
 
 # Day 3
 
-Of course it had to be shapes today. 
+Of course it had to be shapes today.
+
+For Part 1, what we want to do is assume that the point we're at is going to be the top-left corner of the square. Any points directly under us would be the bottom-left of the square. From there we can work out the length of each side, and then we can check if the other two corners of our square exist.
+
+Part 2 is a bit trickier. Since we're now working with rotated squares, we now need to work with vectors. This went well enough, and it's very similar to Part 1 anyway. Find two points, check the two possible configurations of the square, then make sure we haven't seen the square yet before adding it to the list of squares.
+
+My code is very ugly, but it's geometry so that's expected. Day 4 Regex, I'm calling it now!
 
 Placement: 1742 - 2356 | 50:06 (I HATE GEOMETRY)
