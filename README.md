@@ -37,3 +37,8 @@ Part 2 is a bit trickier. Since we're now working with rotated squares, we now n
 My code is very ugly, but it's geometry so that's expected. Day 4 Regex, I'm calling it now!
 
 Placement: 1742 - 2356 | 50:06 (I HATE GEOMETRY)
+
+# Day 4
+
+
+Placement: 1836 - | 42:55
