@@ -40,5 +40,18 @@ Placement: 1742 - 2356 | 50:06 (I HATE GEOMETRY)
 
 # Day 4
 
+What did I tell you? There was regex... which was entirely optional for my solution, but whatever. 
+
+I unfortunately went to bed quite late, so I woke up, looked at this and decided that I would not be doing well today.
+
+My first solution just brute forced the instruction by finding all the needed letters, and then just rearranging them in increasingly long instructions until it worked.
+
+Obviously this didn't work for the next part, and I eventually realised that I didn't need to guess. You can infer what a question mark is going to be by checking which letters the question mark would line up with. If they were all the same then the question mark had a valid value.
+If the weren't all the same, then the placement of the question mark was invalid, and we would have to add an extra character on.
 
 Placement: 1836 - 2078 | 42:55
+
+# Day 4
+
+
+Placement:  - | 
