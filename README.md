@@ -53,6 +53,12 @@ Placement: 1836 - 2078 | 42:55
 
 # Day 5
 
+My initial thought was that this was going to need caching. It seemed obvious, a certain number of options I could choose, with the same inputs giving the same outputs. It turns out that while I could use it, I didn't need it.
 
+"Premature optimisation is the root of all evil" - ~Sun Tzu~ Donald Knuth
+
+It was quite simple in the end. For part 1, count your depth; for part 2, keep track of values and commands. Then keep it all unique by having a set.
+
+I'm not too happy with my current solution, but I have some work to do, so it's unlikely I'll be improving it.
 
 Placement: 980 - 1190 | 34:42
