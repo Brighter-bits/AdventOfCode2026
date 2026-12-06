@@ -62,3 +62,9 @@ It was quite simple in the end. For part 1, count your depth; for part 2, keep t
 I'm not too happy with my current solution, but I have some work to do, so it's unlikely I'll be improving it.
 
 Placement: 980 - 1190 | 34:42
+
+# Day 6
+
+This one was quite fun, though it definitely looked quite scary at the start.
+
+Placement: 770 - 874 | 57:50 (Let's GOOOOOO!)
