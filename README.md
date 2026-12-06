@@ -67,4 +67,12 @@ Placement: 980 - 1190 | 34:42
 
 This one was quite fun, though it definitely looked quite scary at the start.
 
+The fact the first puzzle just wanted me to find the central light made me a bit anxious for part 2, but part 2 wasn't that bad at all.
+
+Part 1: The central coordinate is equidistant from all the corners. The manhattan distance to the centre from a corner is going to be sidelength - 1, so we need to find the coord which is that distance from all of the corners. Yay DIJSKTRA!
+
+Part 2: The premise of this part isn't so different from Part 1 as it may seem, except rather than taking distance from the corners, we take the distance from the three points. This is called Trilateration which essentially means drawing three circles of a certain radius and seeing where they overlap. IT IS NOT TRIANGULATION! Triangulation involves using one distance and two angles, hence triANGULation. Using three lateral (shortest straight line) distances is triLATERAtion. Trilateration is the correct word, even if my own spell check is currently giving it a squiggly underline.
+
+I will happily fight anyone who disagrees. Trilateration gave you GPS, self-driving (partially) cars, wireless VR (if you use base stations), and so much more! Yet you disrespect it by attributing it's noble contributions to it's cousin. Shame on thee.
+
 Placement: 770 - 874 | 57:50 (Let's GOOOOOO!)
