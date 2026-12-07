@@ -79,5 +79,16 @@ Placement: 770 - 874 | 57:50 (Let's GOOOOOO!)
 
 # Day 7
 
+Oof, my first "super-hour" (the opposite of sub is super, but super-hour isn't a thing?) day, and it took over seven hours. Perhaps this is some sort of karma.
+
+My first solution was probably quite ordinary. At first I wanted to create a Location class, but I decided that would likely not be necessary as I assumed that each label would only have a single rule (oh how wrong I was). It solved Part 1 for me, and so I hoped it could take me to part 2.
+
+Imagine my surprise when I got an output for part 2! It had a negative number in it, but I was certain it was fine. It wasn't. At this point, I knew vaguely what to do. I would have to turn each offset into a two way connection, and if I managed to get any two points on an in-between I could create an offset. For something like this, I needed a Location class. This of course meant that each label could have multiple offsets, and I then discovered that they could have multiple in-betweens too.
+
+Eventually it was getting close to when I would have to leave, so I decided to check the subreddit. The first thing I see is that I've been doing it all wrong! I needed to use MatPlotLib! And after 8 minutes, I realised that plotting things was a joke, not the actual solution. And so I went searching further and came across Z3.
+
+Why solve the challenge, when you can get Microsoft to do it for you! Some people call this dirty cheating. I however, am once again ignoring the calls to learn Gaussian elimination and am instead learning a cool new python library!
+
+Originally, I took my original solution with all of it's data and fed it into Z3, but something there went wrong because it kept coming up as unsatisfiable. So in the end I just fed the original input in, and that seemed to work just fine.
 
 Placement: 3717 - 3774 | 07:35:02
