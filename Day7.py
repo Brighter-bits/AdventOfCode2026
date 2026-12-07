@@ -1,7 +1,8 @@
 import os
 from pathlib import Path
+import z3
+import re
 os.chdir(Path(__file__).parent)
-
 LocationDict:dict[str, Location] = dict()
 
 class Location:
@@ -67,7 +68,7 @@ with open("input7.txt") as f:
 def Pass():
     global LocationDict
     Changing = True
-    for i in range(1000):
+    while Changing:
         Changing = False
         currentKeys = list(LocationDict.keys())
         for key in currentKeys:
@@ -133,12 +134,67 @@ def Pass():
                             LocationDict[currentLocation.c1s[i]] = c1
                             Changing = True
 
+def FindCoordsOfInterest():
+    global LocationDict
+    ofInterest = set(["X"])
+    Changing = True
+    while Changing:
+        Changing = False
+        currentKeys = list(LocationDict.keys())
+        for key in currentKeys:
+            if key in ofInterest:
+                continue
+            for interestedKey in ofInterest:
+                if re.search(f"(^|[^a-zA-Z0-9]){interestedKey}([^a-zA-Z0-9]|$)", str(LocationDict[key])):
+                    ofInterest.add(key)
+                    Changing = True
+                    break
+    return ofInterest
+
+
+def Z3Solve():
+    global LocationDict
+    Z3Coords = dict()
+    MagicThing = z3.Solver()
+
+    def GetZ3(name):
+        if name not in Z3Coords:
+            Z3Coords[name] = (z3.Real(f"{name}_X"), z3.Real(f"{name}_Y"))
+        return Z3Coords[name]
+    
+    for key in LocationDict.keys():
+        currentLocation = LocationDict[key]
+        VarX, VarY = GetZ3(key)
+        if currentLocation.x != None:
+            MagicThing.add(VarX == currentLocation.x, VarY == currentLocation.y)
+            # continue # We shouldn't need any more information? If it was useful, we would have used it already.
+
+        if currentLocation.c0s != []:
+            for i in range(len(currentLocation.c0s)):
+                altLocation = LocationDict[currentLocation.c0s[i]]
+                AltX, AltY = GetZ3(altLocation.name)
+                MagicThing.add(AltX + currentLocation.xOffsets[i] == VarX, AltY + currentLocation.yOffsets[i] == VarY)
+
+        if currentLocation.c1s != []:
+            for i in range(len(currentLocation.c1s)):
+                altName = currentLocation.c1s[i]
+                AltX1, AltY1 = GetZ3(altName)
+
+                altName = currentLocation.c2s[i]
+                AltX2, AltY2 = GetZ3(altName)
                 
+                MagicThing.add(VarX == (AltX1 + AltX2)/2, VarY == (AltY1 + AltY2)/2)
+
+    if MagicThing.check() == z3.sat:
+        answer = MagicThing.model()
+        print(f"{answer[Z3Coords["X"][0]]},{answer[Z3Coords["X"][1]]}")
+
 
 
 def Solve():
     global LocationDict
-    Pass()
+    Z3Solve()
+    # Pass()
     print(str(LocationDict["SHOVEL"].x), str(LocationDict["SHOVEL"].y), sep=",")
     total = 0
     with open("ARGH.txt", "w") as f:
@@ -146,10 +202,9 @@ def Solve():
             f.write(str(LocationDict[a]) + "\n")
             if LocationDict[a].x != None:
                 total += 1
-    print(str(LocationDict["X"].y), str(LocationDict["X"].y), sep=",") 
+    interestingCoords = FindCoordsOfInterest()
 
-    print(total)
 
- 
+
 
 Solve()

@@ -76,3 +76,8 @@ Part 2: The premise of this part isn't so different from Part 1 as it may seem, 
 I will happily fight anyone who disagrees. Trilateration gave you GPS, self-driving (partially) cars, wireless VR (if you use base stations), and so much more! Yet you disrespect it by attributing it's noble contributions to it's cousin. Shame on thee.
 
 Placement: 770 - 874 | 57:50 (Let's GOOOOOO!)
+
+# Day 7
+
+
+Placement: 3717 - 3774 | 07:35:02
