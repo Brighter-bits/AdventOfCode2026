@@ -95,4 +95,12 @@ Placement: 3717 - 3774 | 07:35:02
 
 # Day 8
 
+Not my best showing, but luckily (or perhaps unluckily) the problem was not my idea, but rather how badly I programmed it.
+
+Part 1, I obviously brute forced, but I already knew that the next part was just going to be having a larger input.
+
+During Part 1, I noticed that we were adding n+1 each time, meaning if we ignore the first 5 chars it's just triangle numbers. Since we know where the letter is going to be, we can find it's distance to the next largest triangle number, then find it's original position at (the triangle number's base + the distance). Repeat this enough times and you get a nice small number you can just brute force.
+
+Unfortunately, I kept messing up which numbers I was using and whether I needed to add or subtract ```len(inp[0])```. This was made worse by the face that the example input has the correct ```dceacbed``` at the 11th triangle, but if you accidentally add the 12th, then a second incorrect ```dceacbed``` appears!
+
 Placement: 2570 - 2619 | 02:19:29
