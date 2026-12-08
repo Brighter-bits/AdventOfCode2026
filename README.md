@@ -92,3 +92,7 @@ Why solve the challenge, when you can get Microsoft to do it for you! Some peopl
 Originally, I took my original solution with all of it's data and fed it into Z3, but something there went wrong because it kept coming up as unsatisfiable. So in the end I just fed the original input in, and that seemed to work just fine.
 
 Placement: 3717 - 3774 | 07:35:02
+
+# Day 8
+
+Placement: 2570 - 2619 | 02:19:29
