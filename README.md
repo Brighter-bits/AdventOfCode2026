@@ -132,6 +132,8 @@ As with all of my best solutions, I'm going to rewrite it back to how it was bef
 
 Okay, I've gone back to the subreddit and my goat Emil just posted a great visualisation. And just for funsies, it's slightly similar to my very first solution. At this point, I'm just going to study someone's answer until I understand it.
 
-I am at the point of understanding "my" solution that I can sort of understand it, I'm going to try and comment it correctly. It's slow and awful, but it get's the right answer eventually.
+I am at the point of understanding the solution that I can sort of understand it, I'm going to try and comment it correctly. It's slow and awful, but it get's the right answer eventually. To put it simply, I'm unhappy with it, but this is how I learn.
+
+Did you know that 9 is just 6 upside down? That's right, 2024 is biting me again.
 
 Placement: 3543- 3564 | 12:13:03 (Oof)

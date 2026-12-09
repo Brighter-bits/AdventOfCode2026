@@ -1,7 +1,6 @@
 import os
 from pathlib import Path
 from itertools import product
-from copy import deepcopy
 import sys
 
 os.chdir(Path(__file__).parent)
@@ -15,7 +14,7 @@ with open("input9.txt") as f:
 
 BaseTime = {"|": 2, "-": 3, "F": 5, "7": 7, "L": 11, "J": 13}
 
-def CheckAround(up, down, left, right):
+def CheckAround(up, down, left, right): # Gets the possible connections
     valid = list(map(lambda x: 1 if isinstance(x, str) and x != "." else 0, [up, down, left, right]))
 
     if sum(valid) == 2:
@@ -58,79 +57,6 @@ def CheckAround(up, down, left, right):
         if valid[2] + valid[3] == 2:
             return "-"
     return None
-
-def FindAllValid(up, down, left, right):
-    Mandatory = list(map(lambda x: 1 if isinstance(x, str) and x != "." else 0, [up, down, left, right]))
-    valid = list(map(lambda x: 1 if isinstance(x, str) else 0, [up, down, left, right]))
-    possibilities = []
-    if sum(Mandatory) > 2:
-        return []
-    elif sum(Mandatory) == 2:
-        if Mandatory[0] + Mandatory[1] == 2:
-            return ["|"]
-
-        if Mandatory[0] + Mandatory[2] == 2:
-            return ["J"]
-
-        if Mandatory[0] + Mandatory[3] == 2:
-            return ["L"]
-
-        if Mandatory[1] + Mandatory[2] == 2:
-            return ["7"]
-
-        if Mandatory[1] + Mandatory[3] == 2:
-            return ["F"]
-
-        if Mandatory[2] + Mandatory[3] == 2:
-            return ["-"]
-    elif sum(Mandatory) == 1:
-        if Mandatory[0] == 1:
-            if valid[0] + valid[1] == 2:
-                possibilities.append("|")
-            if valid[0] + valid[2] == 2:
-                possibilities.append("J")
-            if valid[0] + valid[3] == 2:
-                possibilities.append("L")
-        elif Mandatory[1] == 1:
-            if valid[0] + valid[1] == 2:
-                possibilities.append("|")
-            if valid[2] + valid[1] == 2:
-                possibilities.append("7")
-            if valid[3] + valid[1] == 2:
-                possibilities.append("F")
-        elif Mandatory[2] == 1:
-            if valid[0] + valid[2] == 2:
-                possibilities.append("J")
-            if valid[2] + valid[1] == 2:
-                possibilities.append("7")
-            if valid[2] + valid[3] == 2:
-                possibilities.append("-")
-        else:
-            if valid[0] + valid[3] == 2:
-                possibilities.append("L")
-            if valid[3] + valid[1] == 2:
-                possibilities.append("F")
-            if valid[2] + valid[3] == 2:
-                possibilities.append("-")
-    else:
-        if valid[0] + valid[1] == 2:
-            possibilities.append("|")
-
-        if valid[0] + valid[2] == 2:
-            possibilities.append("J")
-
-        if valid[0] + valid[3] == 2:
-            possibilities.append("L")
-
-        if valid[1] + valid[2] == 2:
-            possibilities.append("7")
-
-        if valid[1] + valid[3] == 2:
-            possibilities.append("F")
-
-        if valid[2] + valid[3] == 2:
-            possibilities.append("-")
-    return possibilities
 
 def CheckInBounds(x, y, diffX, diffY, MaxX, MaxY):
     """
@@ -187,30 +113,30 @@ AllPipes = "|-F7LJ"
 
 def SolveLoop(): # What a mess
     global inp
-    cells = []
+    cells = [] # The coords of all the squares
     for x, y in product(range(len(inp[0])), range(len(inp))):
         if inp[y][x] != "#":
             cells.append((x, y))
-    linksRight, linksDown = set(), set()
-    chain = {}
+    linksRight, linksDown = set(), set() # Contains which squares connect to the right, and which to the left.
+    chain = {} # These are the mini pieces, which will eventually be linked to create the loop
 
-    def GetChain(a):
+    def GetChain(a): # Gets the information from the chain
         if a in chain:
             return chain[a]
         else:
-            return (a, 1)
+            return (a, 1) # If the square isn't in a chain, then it's alone and has a length of one
 
     def LinkChains(aNode, bNode):
-        endOfA, LengthA = GetChain(aNode)
+        endOfA, LengthA = GetChain(aNode) # Grab each node's chain
         endOfB, LengthB = GetChain(bNode)
         if endOfA == bNode:
-            return () if LengthA == totalSquares else False 
-        undoCommand = (endOfA, chain.get(endOfA), endOfB, chain.get(endOfB))
-        chain[endOfA] = (endOfB, LengthA + LengthB)
+            return () if LengthA == totalSquares else False # Return false if they've already connected, and return an empty undo command if we're done
+        undoCommand = (endOfA, chain.get(endOfA), endOfB, chain.get(endOfB)) # This is the information needed to go back to how things were
+        chain[endOfA] = (endOfB, LengthA + LengthB) # Link the two nodes together through their chains
         chain[endOfB] = (endOfA, LengthA + LengthB)
         return undoCommand
 
-    def UnlinkChains(undo):
+    def UnlinkChains(undo): # This resets the chains back to how they were
         for end, oldEnd in ((undo[0], undo[1]), (undo[2], undo[3])):
             if oldEnd is None:
                 del chain[end]
@@ -218,41 +144,41 @@ def SolveLoop(): # What a mess
                 chain[end] = oldEnd
 
     def Choices(x, y, dir):
-        newX, newY = x + Step[dir][0], y + Step[dir][1]
-        if not (0 <= newX < len(inp[0]) and 0 <= newY < len(inp)) or inp[newY][newX] == "#":
+        newX, newY = x + Step[dir][0], y + Step[dir][1] # Get the coordinates of the next square
+        if not (0 <= newX < len(inp[0]) and 0 <= newY < len(inp)) or inp[newY][newX] == "#": # If it's off the map or a block, then we can't go there.
             options = [False]
-        elif inp[newY][newX] == ".":
+        elif inp[newY][newX] == ".": # If it's a dot then we COULD go there
             options = [False, True]
         else:
-            options = [Opposite[dir] in SymbolToDirection[inp[newY][newX]]]
-        if inp[y][x] in SymbolToDirection:
+            options = [Opposite[dir] in SymbolToDirection[inp[newY][newX]]] # If not, then the only way this works is if the next square accepts us
+        if inp[y][x] in SymbolToDirection: # However, if the current square is predetermined, then we can only go in that direction
             options = [opts for opts in options if opts == (dir in SymbolToDirection[inp[y][x]])]
         return options
 
     def go(i):
-        if i == totalSquares:
+        if i == totalSquares: # If we've reached the end, then cheer
             return True
         x, y = cells[i]
-        up = (x, y - 1) in linksDown
-        left = (x - 1, y) in linksRight
+        up = (x, y - 1) in linksDown # Check if the cell above us comes down into us
+        left = (x - 1, y) in linksRight # Checks if the cell left of us comes into us
         for right in Choices(x, y, "r"):
-            for down in Choices(x, y, "d"):
+            for down in Choices(x, y, "d"): # Get the trues and falses for right and down
                 if up + left + right + down != 2: # Turns out you can just add bools this entire time?
                     continue
                 added = []
                 valid = True
-                for direction, partner, ListOfLinks in ((right, (x + 1, y), linksRight), (down, (x, y + 1), linksDown)):
-                    if not direction:
+                for direction, partner, ListOfLinks in ((right, (x + 1, y), linksRight), (down, (x, y + 1), linksDown)): # Get the choice of either linking right or down
+                    if not direction: # If we can't go in that direction, then give up
                         continue
-                    undoCommand = LinkChains((x, y), partner)
-                    if undoCommand is False:
+                    undoCommand = LinkChains((x, y), partner) # Link thechains and get the undo command
+                    if undoCommand is False: # If the chains are connected and we've not gotten all the squares, then we have a subloop and this is invalid
                         valid = False
                         break
-                    ListOfLinks.add((x, y))
-                    added.append((undoCommand, ListOfLinks))
-                if valid and go(i + 1):
+                    ListOfLinks.add((x, y)) # Add the coordinate to it's direction set
+                    added.append((undoCommand, ListOfLinks)) # Add the undo command and the set the command refers to
+                if valid and go(i + 1): # If everything was valid, then keep going
                     return True
-                for undoCommand, ListOfLinks in reversed(added):
+                for undoCommand, ListOfLinks in reversed(added): # If there was an invalid, then unlink every link we've recently made.
                     UnlinkChains(undoCommand)
                     ListOfLinks.discard((x, y))
         return False
@@ -260,7 +186,7 @@ def SolveLoop(): # What a mess
     if not go(0):
         return False
 
-    for x, y in cells:
+    for x, y in cells: # Finally, place the circuit on the grid.
         if inp[y][x] == ".":
             dirs = ""
             if (x, y - 1) in linksDown:
@@ -280,7 +206,7 @@ def Solve(part):
     total = 0
     inp, _ = FillIn(inp)
     if part == 2:
-        SolveLoop()
+        SolveLoop() # This pains me
 
     for x, y in product(range(len(inp[0])), range(len(inp))):
         if inp[y][x] != "." and inp[y][x] != "#":
