@@ -128,4 +128,6 @@ Nevermind, I'm turning this into a graph.
 
 This unfortunately didn't help as much as I'd hoped it would. I know it's dirty, but I've just checked and there is apparently a z3 equivalent by Google which could do this for me...
 
-As with all of my best solutions, I'm going to rewrite it back to how it was before; graphs aren't working with me.
+As with all of my best solutions, I'm going to rewrite it back to how it was before; graphs aren't working with me. Wow that or-tools CP-SAT solver is looking really tempting right now.
+
+Okay, I've gone back to the subreddit and my goat Emil just posted a great visualisation. And just for funsies, it's slightly similar to my very first solution.
