@@ -125,3 +125,7 @@ So, it's apparently a Hamiltonian Cycle. Now I get to read a Geeks for Geeks art
 Good News, turns out I've had the right idea. Bad news, there is no super-secret algorithm. I may need to turn this into a graph to get the maximum efficiency out of it, but judging by how I just had to fix a copy-paste error, I'm probably just an idiot.
 
 Nevermind, I'm turning this into a graph.
+
+This unfortunately didn't help as much as I'd hoped it would. I know it's dirty, but I've just checked and there is apparently a z3 equivalent by Google which could do this for me...
+
+As with all of my best solutions, I'm going to rewrite it back to how it was before; graphs aren't working with me.
