@@ -130,4 +130,8 @@ This unfortunately didn't help as much as I'd hoped it would. I know it's dirty,
 
 As with all of my best solutions, I'm going to rewrite it back to how it was before; graphs aren't working with me. Wow that or-tools CP-SAT solver is looking really tempting right now.
 
-Okay, I've gone back to the subreddit and my goat Emil just posted a great visualisation. And just for funsies, it's slightly similar to my very first solution.
+Okay, I've gone back to the subreddit and my goat Emil just posted a great visualisation. And just for funsies, it's slightly similar to my very first solution. At this point, I'm just going to study someone's answer until I understand it.
+
+I am at the point of understanding "my" solution that I can sort of understand it, I'm going to try and comment it correctly. It's slow and awful, but it get's the right answer eventually.
+
+Placement: 3543- 3564 | 12:13:03 (Oof)
