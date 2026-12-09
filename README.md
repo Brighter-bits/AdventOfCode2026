@@ -104,3 +104,24 @@ During Part 1, I noticed that we were adding n+1 each time, meaning if we ignore
 Unfortunately, I kept messing up which numbers I was using and whether I needed to add or subtract ```len(inp[0])```. This was made worse by the face that the example input has the correct ```dceacbed``` at the 11th triangle, but if you accidentally add the 12th, then a second incorrect ```dceacbed``` appears!
 
 Placement: 2570 - 2619 | 02:19:29
+
+# Day 9
+
+It's not going well today, what with vscode deciding my mouse inputs didn't matter anymore, and the fact that today's puzzle feels rather difficult.
+
+I'm currently hoping Part 2 will brute force with some basic backtracking. But usually I have sudden great ideas during the writeups so maybe there's a super-secret algorithm that I'm being an idiot and have forgotten.
+
+When I first saw the grid I first thought Dijkstra, but after looking a bit closer I could maybe do something with a graph, but that probably wasn't going to work out. I personally thought that part 2 was going to be something like 2024s universe expansion, where the lines would all be elongated (it wasn't). So my first solution was simply to go over the entire grid and just do a quick check of each tile's neighbours and then assign values accordingly.
+
+Part 2 was (is) a lot more annoying. My current solution essentially goes along the path until it finds an unmarked spot. It then calculates all the possible values that could go there, chooses the first one, then moves on. If we get stuck, then we backtrack until we come across one of the spots that we marked in. We then go to the next possible value, and if there are none left, backtrack even further.
+
+Unfortunately, it's been longer than I would like, and I'm still on 141 spaces visited. I feel like there's a specific algorithm I'm missing.
+
+Fine. It's not going to work. I swear if it's Dijkstra.
+
+
+So, it's apparently a Hamiltonian Cycle. Now I get to read a Geeks for Geeks article.
+
+Good News, turns out I've had the right idea. Bad news, there is no super-secret algorithm. I may need to turn this into a graph to get the maximum efficiency out of it, but judging by how I just had to fix a copy-paste error, I'm probably just an idiot.
+
+Nevermind, I'm turning this into a graph.
