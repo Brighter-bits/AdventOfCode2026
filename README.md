@@ -136,4 +136,18 @@ I am at the point of understanding the solution that I can sort of understand it
 
 Did you know that 9 is just 6 upside down? That's right, 2024 is biting me again.
 
-Placement: 3543- 3564 | 12:13:03 (Oof)
+Placement: 3543-3564 | 12:13:03 (Oof)
+
+# Day 10
+
+Yay, Dijkstra! Well, it was later A*, but I liked combining the two. Today was rather fun, but my mood has still been dampened from yesterday, so I probably grumbled a bit too much at it. I haven't implemented A* in quite a while, so I had to go all the way back to EveryBody Codes' Quest 13 from 2024.
+
+After that, it was mostly my own stupidity which kept getting to me. Not resetting newRegion while making the new region, comparing new distances to CNodes rather than newNodes; that sort of stuff.
+
+Part 1 was a simple Dijkstra, nothing too difficult about it. Though it was in Part 2 that I realised that I had been moving the shelters to the robots rather than the other way around.
+
+Part 2 was a bit more complicated. I firstly made it so that every robot started at (0, 1) and shifted each grid over. This was really just for my head, I'm pretty sure it's unnecessary (it is, I've now gotten rid of it). It was looking like A* already by this point. I then started thinking of what to use for my Heuristic. My original plan was to use the distance from the optimal path, but that looked rather finicky; I then realised that I could just use the distance to the end as the heuristic, all I would need to do is swap my start and end points.
+
+After that, I went about thinking how I would properly keep the A* going for multiple robots. I eventually went with just storing them as a list of tuples. It honestly took longer to code this than I would like (nearly 3 hours :\\), but it all worked out in the end. 
+
+Placement: 1499-1521 | 02:40:37
