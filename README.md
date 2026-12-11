@@ -154,5 +154,13 @@ Placement: 1499-1521 | 02:40:37
 
 # Day 11
 
+Today's was rather fun, even if it did take longer than yesterday. The first part was rather simple, though it turns out that I could have just used the exec command, but oh well.
+
+Part 1: I converted the instructions to a custom class, then just went through the instructions
+Part 2: My first attempt was just to use a recursive solution. This unfortunately didn't work, but really, was I expecting it to? Reversing the instructions was quite easy. The opposite of addition is subtraction, and the inverse of subtracting from a number is to subtract using the answer you got.
+
+After some thinking, and attempts to optimise my recursion, I took a peek at the solution's thread, and I saw that people were saying it was similar to 2023 Day 5. Which confused me. Because I completed that in 2023 during my first ever AoC (which I'm pretty sure is on a private repo somewhere). And that day was all about ranges.
+
+So I converted my solution to use ranges, and after a couple off by one errors, incorrect indentation mishaps, and completely forgetting to reset things that I reuse I finally got the right answer.
 
 Placement: 1528-1556 | 02:59:46
