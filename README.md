@@ -151,3 +151,8 @@ Part 2 was a bit more complicated. I firstly made it so that every robot started
 After that, I went about thinking how I would properly keep the A* going for multiple robots. I eventually went with just storing them as a list of tuples. It honestly took longer to code this than I would like (nearly 3 hours :\\), but it all worked out in the end. 
 
 Placement: 1499-1521 | 02:40:37
+
+# Day 11
+
+
+Placement: 1528-1556 | 02:59:46
