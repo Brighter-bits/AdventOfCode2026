@@ -164,3 +164,16 @@ After some thinking, and attempts to optimise my recursion, I took a peek at the
 So I converted my solution to use ranges, and after a couple off by one errors, incorrect indentation mishaps, and completely forgetting to reset things that I reuse I finally got the right answer.
 
 Placement: 1528-1556 | 02:59:46
+
+
+# Day 12
+
+I had some dread with today's challenge, and for some reason today I spent a lot more time coding than thinking. With how large the numbers were getting, it was clear that you would have to slowly abstract upwards to larger and larger collections of squares.
+
+Unfortunately, I began having caching issues, mostly due to the fact that copying dictionaries in Python doesn't always work as you would expect. But eventually I got over that. Again, while the initial idea came to me quite readily, actually implementing it took a lot of effort, but still it was fun. And this year, I finally joined a private leaderboard (my Uni's)... And I'm currently sitting at the top as the only one who's completed days 10-12. Perhaps I should learn how to better program projects rather than silly puzzles.
+
+Ah, but who cares. Christmas is saved! I actually had my Christmas dinner today, and it was rather nice.
+
+Merry Christmas, and I shall be back here next year.
+
+Placement: 1449-1477 | 05:13:53
